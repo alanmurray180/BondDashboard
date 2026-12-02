@@ -116,32 +116,87 @@ US_TENOR_TAGS = {
 }
 
 
-def fetch_us():
-    out = {}
-    for year in range(START.year, TODAY.year + 1):
-        url = ("https://home.treasury.gov/resource-center/data-chart-center/"
-               "interest-rates/pages/xml?data=daily_treasury_yield_curve"
-               f"&field_tdr_date_value={year}")
+TREASURY_BASE = "https://home.treasury.gov"
+TREASURY_RATES = TREASURY_BASE + "/resource-center/data-chart-center/interest-rates/"
+TREASURY_MANIFEST = TREASURY_BASE + "/api/rates/manifest.json"
 
+
+def _treasury_paths(slug):
+    """The Treasury files that cover START..TODAY for one curve.
+
+    On 1 Dec 2026 Treasury retired its queryable XML endpoint
+    (pages/xml?data=...&field_tdr_date_value=YYYY answers 404 for every year)
+    and moved to static archive files: multi-year ranges up to 2023, one file a
+    year from 2024 (the current year's runs to the latest session), plus a
+    current-month file. The feed inside is the same OData Atom with the same
+    NEW_DATE / BC_* / TC_* tags, so only the addresses changed.
+
+    Treasury publishes a manifest of those files; read it rather than hard-code
+    the ranges, so a re-cut of the archive does not break the build again. For
+    each year needed take the narrowest file that covers it (the 1990-2023
+    omnibus is 11MB). If the manifest itself fails, fall back to the layout as
+    it stood on 2 Dec 2026.
+    """
+    stem = f"daily-treasury-rate-archives/{slug}-rates-"
+    years = range(START.year, TODAY.year + 1)
+    current = f"current-month/{slug}/xml/current-month.xml"
+    try:
+        manifest = get_json(TREASURY_MANIFEST)
+        ranges = []
+        for a in manifest.get("artifacts", []):
+            m = re.search(re.escape(stem) + r"(\d{4})(?:-(\d{4}))?\.xml$",
+                          a.get("path", ""))
+            if m:
+                lo = int(m.group(1)); hi = int(m.group(2) or lo)
+                ranges.append((hi - lo, lo, hi, a["path"]))
+        picked = []
+        for y in years:
+            cover = sorted(r for r in ranges if r[1] <= y <= r[2])
+            if cover and cover[0][3] not in picked:
+                picked.append(cover[0][3])
+        if not picked:
+            raise RuntimeError(f"no {slug} archive files listed")
+        return [TREASURY_BASE + p for p in picked] + [TREASURY_RATES + current]
+    except Exception as e:                                        # noqa: BLE001
+        log(f"Treasury manifest unusable ({e}); using the Dec 2026 layout")
+        files = []
+        for y in years:
+            f = f"{stem}2020-2023.xml" if y <= 2023 else f"{stem}{y}.xml"
+            if f not in files:
+                files.append(f)
+        return [TREASURY_RATES + f for f in files + [current]]
+
+
+def _fetch_treasury(slug, tags, label):
+    """Parse every Treasury file for a curve into {date: {tenor: yield}}."""
+    out = {}
+    for url in _treasury_paths(slug):
+        name = "/".join(url.split("/")[-3:-2] if "current-month" in url
+                        else url.split("/")[-1:])
         try:
             xml = get(url)
         except Exception as e:                                    # noqa: BLE001
-            log(f"US {year} failed: {e}")
+            log(f"{label} {name} failed: {e}")
             continue
         for entry in re.findall(r"<m:properties>(.*?)</m:properties>", xml, re.S):
             m = re.search(r"<d:NEW_DATE[^>]*>([0-9-]{10})", entry)
-            if not m:
+            # the old per-year endpoint started at 1 Jan of START's year; the
+            # 2020-2023 range file would otherwise carry 2020-22 in as well
+            if not m or int(m.group(1)[:4]) < START.year:
                 continue
-            date = m.group(1)
             row = {}
-            for tenor, tag in US_TENOR_TAGS.items():
+            for tenor, tag in tags.items():
                 v = re.search(rf"<d:{tag}[^>]*>([-0-9.]+)<", entry)
                 if v:
                     row[tenor] = float(v.group(1))
             if row:
-                out[date] = row
-        log(f"US {year}: {len(out)} cumulative obs")
+                out[m.group(1)] = row
+        log(f"{label} {name}: {len(out)} cumulative obs")
     return out
+
+
+def fetch_us():
+    return _fetch_treasury("par-yield-curve", US_TENOR_TAGS, "US")
 
 
 # ---------------------------------------------------------------- UK --------
@@ -525,27 +580,7 @@ US_REAL_TAGS = {"5Y": "TC_5YEAR", "10Y": "TC_10YEAR",
 def fetch_us_real():
     """US Treasury daily REAL (TIPS) par yield curve — official, same publisher
     as the nominal curve, so nominal minus real is a clean breakeven."""
-    out = {}
-    for year in range(START.year, TODAY.year + 1):
-        url = ("https://home.treasury.gov/resource-center/data-chart-center/"
-               "interest-rates/pages/xml?data=daily_treasury_real_yield_curve"
-               f"&field_tdr_date_value={year}")
-        try:
-            xml = get(url)
-        except Exception as e:                                     # noqa: BLE001
-            log(f"US real {year} failed: {e}")
-            continue
-        for entry in re.findall(r"<m:properties>(.*?)</m:properties>", xml, re.S):
-            m = re.search(r"<d:NEW_DATE[^>]*>([0-9-]{10})", entry)
-            if not m:
-                continue
-            row = {}
-            for tenor, tag in US_REAL_TAGS.items():
-                v = re.search(rf"<d:{tag}[^>]*>([-0-9.]+)<", entry)
-                if v:
-                    row[tenor] = float(v.group(1))
-            if row:
-                out[m.group(1)] = row
+    out = _fetch_treasury("par-real-yield-curve", US_REAL_TAGS, "US real")
     log(f"US real: {len(out)} obs, latest {max(out) if out else 'n/a'}")
     return out
 

@@ -7,35 +7,35 @@
     "note": "Held 28 Oct 2026 by 10–2; Cook and Hammack voted for a 25bp hike. Raised 25bp on 16 Sep, the first hike since 2023.",
     "next": "2026-12-09",
     "cpi": 3.7,
-    "cpi_label": "US CPI y/y"
+    "cpi_label": "US CPI y/y (Sep)"
   },
   "UK": {
     "name": "Bank Rate",
-    "rate": 3.75,
-    "display": "3.75%",
-    "asof": "2026-09-17",
-    "note": "Held 17 Sep 2026 by 6–3; Greene, Mann and Pill voted for 4.00%. CPI 3.5% in September, risks judged to the upside.",
-    "next": "2026-11-05",
-    "cpi": 3.5,
+    "rate": 4.0,
+    "display": "4.00%",
+    "asof": "2026-11-05",
+    "note": "Raised 25bp on 5 Nov 2026 by 8–1, the first rise since Aug 2023; Mann voted for 4.25%. CPI 3.6% in October, expected to reach around 5% by mid-2027.",
+    "next": "2026-12-17",
+    "cpi": 3.6,
     "cpi_label": "UK CPI y/y"
   },
   "DE": {
     "name": "ECB deposit facility",
-    "rate": 2.25,
-    "display": "2.25%",
-    "asof": "2026-06-17",
-    "note": "Deposit facility 2.25%, MRO 2.40%, effective 17 Jun 2026.",
-    "next": "",
-    "cpi": null,
+    "rate": 2.5,
+    "display": "2.50%",
+    "asof": "2026-10-29",
+    "note": "Held 29 Oct 2026. Raised 25bp effective 16 Sep 2026: deposit facility 2.50%, MRO 2.65%, marginal lending 2.90%. HICP 3.7% in November (flash), down from 4.0%.",
+    "next": "2026-12-17",
+    "cpi": 3.7,
     "cpi_label": "Euro area HICP y/y"
   },
   "JP": {
     "name": "BoJ policy rate",
-    "rate": 1.0,
-    "display": "1.00%",
-    "asof": "2026-07-31",
-    "note": "Raised to 1.00% in Jun 2026; held 31 Jul on an 8–1 vote, one member favouring 1.25%.",
-    "next": "",
+    "rate": 1.25,
+    "display": "1.25%",
+    "asof": "2026-10-30",
+    "note": "Held 30 Oct 2026 by 8–1; Takata proposed 1.50%. Raised to 1.25% on 18 Sep (effective 24 Sep) by 7–2, Asada and Sato dissenting.",
+    "next": "2026-12-18",
     "cpi": null,
     "cpi_label": "Japan core CPI y/y"
   }

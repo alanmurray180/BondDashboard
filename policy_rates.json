@@ -1,41 +1,41 @@
 {
   "US": {
     "name": "Fed funds target",
-    "rate": 3.875,
-    "display": "3.75–4.00%",
-    "asof": "2026-10-28",
-    "note": "Held 28 Oct 2026 by 10–2; Cook and Hammack voted for a 25bp hike. Raised 25bp on 16 Sep, the first hike since 2023.",
-    "next": "2026-12-09",
+    "rate": 4.125,
+    "display": "4.00–4.25%",
+    "asof": "2026-12-09",
+    "note": "Raised 25bp on 9 Dec 2026 by 12–0, the second hike this cycle after 16 Sep; held 28 Oct in between. CPI 3.7% in November, core 2.9%.",
+    "next": "2027-01-27",
     "cpi": 3.7,
-    "cpi_label": "US CPI y/y (Sep)"
+    "cpi_label": "US CPI y/y"
   },
   "UK": {
     "name": "Bank Rate",
     "rate": 4.0,
     "display": "4.00%",
-    "asof": "2026-11-05",
-    "note": "Raised 25bp on 5 Nov 2026 by 8–1, the first rise since Aug 2023; Mann voted for 4.25%. CPI 3.6% in October, expected to reach around 5% by mid-2027.",
-    "next": "2026-12-17",
+    "asof": "2026-12-17",
+    "note": "Held 17 Dec 2026 by 5–4; Greene, Lombardelli, Mann and Pill voted for 4.25%. Raised 25bp on 5 Nov. CPI 3.6% in November, now expected to peak around 4% by mid-2027.",
+    "next": "2027-02-04",
     "cpi": 3.6,
     "cpi_label": "UK CPI y/y"
   },
   "DE": {
     "name": "ECB deposit facility",
-    "rate": 2.5,
-    "display": "2.50%",
-    "asof": "2026-10-29",
-    "note": "Held 29 Oct 2026. Raised 25bp effective 16 Sep 2026: deposit facility 2.50%, MRO 2.65%, marginal lending 2.90%. HICP 3.7% in November (flash), down from 4.0%.",
-    "next": "2026-12-17",
+    "rate": 2.75,
+    "display": "2.75%",
+    "asof": "2026-12-17",
+    "note": "Raised 25bp on 17 Dec 2026, effective 23 Dec: deposit facility 2.75%, MRO 2.90%, marginal lending 3.15%. Second hike after 16 Sep. HICP 3.7% in November, down from 4.0%.",
+    "next": "2027-02-04",
     "cpi": 3.7,
     "cpi_label": "Euro area HICP y/y"
   },
   "JP": {
     "name": "BoJ policy rate",
-    "rate": 1.25,
-    "display": "1.25%",
-    "asof": "2026-10-30",
-    "note": "Held 30 Oct 2026 by 8–1; Takata proposed 1.50%. Raised to 1.25% on 18 Sep (effective 24 Sep) by 7–2, Asada and Sato dissenting.",
-    "next": "2026-12-18",
+    "rate": 1.5,
+    "display": "1.50%",
+    "asof": "2026-12-18",
+    "note": "Raised to 1.50% on 18 Dec 2026 (effective 21 Dec) by 7–2; Asada and Sato voted to hold. Previous hike to 1.25% on 18 Sep.",
+    "next": "2027-01-22",
     "cpi": null,
     "cpi_label": "Japan core CPI y/y"
   }
